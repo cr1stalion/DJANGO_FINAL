@@ -1,1 +1,1 @@
-web: gunicorn my_shop_project.wsgi
+web: gunicorn my_shop.wsgi
