@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">Ваша корзина</h2>
+
+    {% if cart.items.exists %}
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 p-3 mb-4">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Товар</th>
+                                <th>Количество</th>
+                                <th>Цена</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in cart.items.all %}
+                                <tr>
+                                    <td>
+                                        <h6 class="fw-bold mb-0">{{ item.product.name }}</h6>
+                                        <small class="text-muted">{{ item.product.manufacturer.name }}</small>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark border px-3 py-2 fs-6">
+                                            {{ item.quantity }} шт.
+                                        </span>
+                                    </td>
+                                    <td class="fw-bold text-primary">{{ item.get_cost }} руб.</td>
+                                    <td>
+                                        <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-sm btn-outline-danger">
+                                            Удалить
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 p-4 bg-light">
+                    <h4 class="fw-bold mb-3">Итого</h4>
+                    <div class="d-flex justify-content-between fs-5 mb-4">
+                        <span>Сумма к оплате:</span>
+                        <span class="text-primary fw-bold">{{ cart.get_total_price }} руб.</span>
+                    </div>
+                    <a href="#" class="btn btn-primary btn-lg w-100 fw-bold">Оформить заказ</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center py-5 border-0 shadow-sm">
+            <h4 class="fw-bold">Ваша корзина пуста</h4>
+            <p class="text-muted mb-4">Добавьте фототовары из каталога, чтобы начать покупки.</p>
+            <a href="{% url 'product_list' %}" class="btn btn-primary px-4 fw-bold">Перейти в каталог</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

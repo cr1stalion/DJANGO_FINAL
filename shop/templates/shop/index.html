@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Главная — TechShop{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-light rounded-3 border shadow-sm">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Добро пожаловать в TechShop!</h1>
+        <p class="col-md-8 fs-4">Лучшие гаджеты, фототовары и комплектующие по самым сочным ценам.</p>
+        <a href="{% url 'product_list' %}" class="btn btn-primary btn-lg">Перейти в каталог ➔</a>
+    </div>
+</div>
+
+<h2 class="mb-4">Популярные товары</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+    {% for product in popular_products %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-secondary text-light d-flex align-items-center justify-content-center" style="height: 200px;">Нет фото</div>
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text text-muted flex-grow-1">{{ product.description|truncatewords:10 }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="fs-5 fw-bold text-primary">{{ product.price }} руб.</span>
+                        <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline-secondary btn-sm">Подробнее</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<h3 class="mb-3">Категории товаров</h3>
+<div class="d-flex flex-wrap gap-2 mb-4">
+    {% for cat in categories %}
+        <a href="{% url 'product_list' %}?category={{ cat.id }}" class="btn btn-outline-dark">{{ cat.name }}</a>
+    {% endfor %}
+</div>
+{% endblock %}

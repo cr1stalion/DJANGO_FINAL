@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        
+        <div class="col-md-3 mb-4">
+            <div class="card p-3 shadow-sm border-0 bg-light">
+                <h5 class="fw-bold mb-3">Фильтрация</h5>
+                <form method="get" action="{% url 'product_list' %}">
+                    
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Поиск</label>
+                        <input type="text" name="q" class="form-control" placeholder="Что ищем..." value="{{ request.GET.q|default:'' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Категория</label>
+                        <select name="category" class="form-select">
+                            <option value="">Все категории</option>
+                            {% for cat in categories %}
+                                <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"i" %}selected{% endif %}>
+                                    {{ cat.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-muted">Производитель</label>
+                        <select name="manufacturer" class="form-select">
+                            <option value="">Все производители</option>
+                            {% for man in manufacturers %}
+                                <option value="{{ man.id }}" {% if request.GET.manufacturer == man.id|stringformat:"i" %}selected{% endif %}>
+                                    {{ man.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-2 fw-bold">Применить фильтры</button>
+                    <a href="{% url 'product_list' %}" class="btn btn-outline-secondary w-100 btn-sm text-decoration-none">Сбросить</a>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <h2 class="fw-bold mb-4">Все товары</h2>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for product in products %}
+                    <div class="col">
+                        <div class="card h-100 shadow-sm border-0 position-relative">
+                            
+                            {% if product.product_image and product.product_image.url != "" %}
+                                <img src="{{ product.product_image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 200px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                                    <span class="fw-bold text-uppercase opacity-70">Нет фото</span>
+                                </div>
+                            {% endif %}
+                            
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title fw-bold text-dark mb-2" style="font-size: 1.1rem; line-height: 1.4;">
+                                    {{ product.name }}
+                                </h5>
+                                <p class="card-text text-muted flex-grow-1" style="font-size: 0.9rem;">
+                                    {{ product.description|truncatechars:90 }}
+                                </p>
+                                
+                                <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                                    <span class="text-primary fw-bold fs-5">{{ product.price }} руб.</span>
+                                    <a href="{% url 'product_detail' product.pk %}" class="btn btn-sm btn-outline-primary px-3 fw-bold">Подробнее</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12 w-100">
+                        <div class="alert alert-warning py-3 text-center border-0 shadow-sm" role="alert">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i> Товары не найдены.
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
